@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K. J. Abisheek — AI &amp; Data Science Engineer</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --teal: #2dd4bf;
+      --sky: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #0f2942 0%, var(--bg) 45%);
+      color: var(--text); line-height: 1.6;
+    }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px); background: rgba(11, 17, 32, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { font-weight: 800; letter-spacing: -0.02em; font-size: 1.05rem; color: var(--text); }
+    .brand span { color: var(--teal); }
+    .nav-links { display: flex; gap: 20px; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .hero { padding: 80px 0 56px; }
+    .pill {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: rgba(45, 212, 191, 0.12); border: 1px solid rgba(45, 212, 191, 0.35);
+      color: var(--teal); font-size: 0.82rem; font-weight: 600; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.03em; }
+    .lead { font-size: 1.1rem; color: var(--muted); max-width: 700px; margin-bottom: 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+      display: inline-block; transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary { background: linear-gradient(135deg, var(--teal), var(--sky)); color: #082f49; }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    section { padding: 48px 0; border-top: 1px solid rgba(51, 65, 85, 0.5); }
+    h2 { font-size: 1.5rem; margin: 0 0 22px; letter-spacing: -0.02em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .card h3 { margin: 0; font-size: 1.08rem; color: var(--text); }
+    .card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 0.75rem; padding: 3px 9px; border-radius: 6px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--sky);
+    }
+    .research-box {
+      background: linear-gradient(135deg, rgba(15, 41, 66, 0.7), rgba(17, 24, 39, 0.9));
+      border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 16px; padding: 24px;
+    }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
+    .metric { background: rgba(11, 17, 32, 0.7); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .metric strong { display: block; font-size: 1.35rem; color: var(--teal); }
+    .metric span { font-size: 0.8rem; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 24px; text-align: center;
+      color: var(--muted); font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="brand">K. J. <span>Abisheek</span></div>
+    <div class="nav-links">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero" style="border-top:none;">
+      <div class="pill">B.Tech AI &amp; Data Science • VCET Madurai</div>
+      <h1>Building Calibrated Medical AI,<br/>RAG Systems &amp; Full-Stack Apps.</h1>
+      <p class="lead">
+        I'm Abisheek — an AI &amp; Data Science engineer focused on clinical computer vision,
+        retrieval-augmented generation (RAG) chatbots, and production Flutter &amp; FastAPI applications.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/Kjabi" target="_blank" rel="noopener">GitHub Profile</a>
+        <a class="btn btn-secondary" href="mailto:abirudhu@gmail.com">abirudhu@gmail.com</a>
+      </div>
+    </section>
+
+    <section id="research">
+      <h2>Featured Research</h2>
+      <div class="research-box">
+        <div class="pill" style="margin-bottom:10px;">Clinical Dermatology AI</div>
+        <h3 style="margin:0 0 8px; font-size:1.2rem;">Calibrated Image-Based Vitiligo Detection Using Class-Weighted EfficientNetB0</h3>
+        <p style="margin:0; color:var(--muted); font-size:0.94rem;">
+          Differentiates Vitiligo from Tinea Versicolor, Pityriasis Alba, and Normal/Other skin in standard RGB clinical photos.
+          Combines SHA-256 dataset deduplication, QA/OOD skin gating, PyTorch Grad-CAM saliency, a &tau;=0.75 clinical deferral rule,
+          and a live MedlinePlus/Wikipedia RAG chatbot powered by Groq LLM.
+        </p>
+        <div class="metrics">
+          <div class="metric"><strong>96.56%</strong><span>Locked Test Accuracy</span></div>
+          <div class="metric"><strong>0.9982</strong><span>Macro ROC-AUC</span></div>
+          <div class="metric"><strong>0.0247</strong><span>Calibration ECE</span></div>
+          <div class="metric"><strong>&tau; = 0.75</strong><span>Clinical Deferral Gate</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Engineering Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <h3>HengSeng-KRX Sentiment Agent</h3>
+            <p>Multi-market financial sentiment and agentic analysis pipeline across Hang Seng and KRX equities.</p>
+          </div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">AI Agents</span><span class="tag">NLP</span></div>
+          <a href="https://github.com/Kjabi/hengseng-krx-sentiment-agent" target="_blank" rel="noopener">View Repository →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>LangChain &amp; Local RAG Workflows</h3>
+            <p>Modular LLM orchestration using Ollama (Qwen 2.5) and retrieval-augmented generation notebooks.</p>
+          </div>
+          <div class="tags"><span class="tag">LangChain</span><span class="tag">Ollama</span><span class="tag">RAG</span></div>
+          <a href="https://github.com/Kjabi/langchain" target="_blank" rel="noopener">View Repository →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Automated ETL &amp; Airflow Pipelines</h3>
+            <p>Containerized Apache Airflow DAGs and Python ETL workflows for structured data ingestion.</p>
+          </div>
+          <div class="tags"><span class="tag">Airflow</span><span class="tag">Docker</span><span class="tag">Python</span></div>
+          <a href="https://github.com/Kjabi/etl" target="_blank" rel="noopener">View Repository →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Face Attendance System</h3>
+            <p>Real-time student face recognition and automated attendance logging built with Python and OpenCV.</p>
+          </div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">Computer Vision</span></div>
+          <a href="https://github.com/Kjabi/face_attendance" target="_blank" rel="noopener">View Repository →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Stable Diffusion Apple Silicon Runner</h3>
+            <p>Text-to-image generation pipeline optimized for Apple Silicon MPS with Diffusers and PyTorch.</p>
+          </div>
+          <div class="tags"><span class="tag">PyTorch</span><span class="tag">Diffusers</span><span class="tag">MPS</span></div>
+          <a href="https://github.com/Kjabi/model" target="_blank" rel="noopener">View Repository →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Flutter Mobile &amp; SIS Apps</h3>
+            <p>Cross-platform Flutter applications including SIS, Restaurant Menu, Login UI, Calculator, and Tapping Game.</p>
+          </div>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Firebase</span></div>
+          <a href="https://github.com/Kjabi/SIS" target="_blank" rel="noopener">View Repository →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Core Stack</h2>
+      <div class="tags" style="gap:10px;">
+        <span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">TensorFlow</span>
+        <span class="tag">FastAPI</span><span class="tag">LangChain</span><span class="tag">RAG</span>
+        <span class="tag">OpenCV</span><span class="tag">Scikit-learn</span><span class="tag">Flutter &amp; Dart</span>
+        <span class="tag">Firebase</span><span class="tag">MySQL / SQL</span><span class="tag">Docker</span>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Get in Touch</h2>
+      <p style="color:var(--muted);">
+        Open to AI/ML Engineer, Data Science, and Full-Stack internships &amp; collaborations.<br/>
+        Email: <a href="mailto:abirudhu@gmail.com">abirudhu@gmail.com</a> • GitHub: <a href="https://github.com/Kjabi" target="_blank" rel="noopener">github.com/Kjabi</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 K. J. Abisheek &bull; Built with clean HTML &amp; CSS
+  </footer>
+</body>
+</html>
