@@ -1,704 +1,987 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>K. J. Abisheek — AI &amp; Data Science Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,600&family=Open+Sans:wght@400;600&family=Raleway:wght@700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --hero-gray: #d7d7d7;
-      --black: #000000;
-      --dark-band: #1d1d1d;
-      --footer-bg: #1a1a1a;
-      --muted: #909090;
-      --input-muted: #8b8b8b;
-      --tile-bg: #c4c4c4;
-      --white: #ffffff;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: "Open Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--black);
-      background: var(--white);
-      overflow-x: hidden;
-    }
-    a { color: inherit; text-decoration: none; }
-
-    /* ===== Navbar ===== */
-    .navbar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 50;
-      padding: 20px 6vw;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: background 0.25s ease, padding 0.25s ease;
-    }
-    .navbar.scrolled {
-      background: #0b0b0b;
-      padding: 12px 6vw;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
-    }
-    .nav-logo img { height: 42px; width: auto; display: block; }
-    .navbar.scrolled .nav-logo img { filter: invert(1); }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      font-family: "Montserrat", sans-serif;
-      font-weight: 700;
-      font-size: 15px;
-      color: var(--white);
-    }
-    .nav-links a:hover { opacity: 0.78; }
-    .nav-cta {
-      background: var(--white);
-      color: var(--black) !important;
-      padding: 10px 22px;
-      border-radius: 30px;
-      font-size: 13px;
-      letter-spacing: 0.05em;
-      transition: transform 0.15s ease;
-    }
-    .nav-cta:hover { transform: translateY(-1px); opacity: 1 !important; }
-    @media (max-width: 768px) {
-      .navbar { background: #0b0b0b; padding: 12px 20px; }
-      .nav-logo img { filter: invert(1); height: 34px; }
-      .nav-links { gap: 14px; font-size: 12px; }
-      .nav-cta { padding: 7px 14px; font-size: 11px; }
-    }
-
-    /* ===== Hero (Split Diagonal Monochrome) ===== */
-    .hero {
-      position: relative;
-      min-height: 100vh;
-      background: var(--hero-gray);
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      padding: 110px 6vw 70px;
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: var(--black);
-      clip-path: polygon(54% 0, 100% 0, 100% 100%, 42% 100%);
-      z-index: 1;
-    }
-    .hero-grid {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 1320px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      align-items: center;
-      gap: 40px;
-    }
-    .hero-left { padding-right: 20px; }
-    .hero-hi {
-      font-family: "Raleway", sans-serif;
-      font-weight: 700;
-      font-size: clamp(22px, 2.4vw, 36px);
-      margin: 0 0 12px;
-    }
-    .hero-name {
-      font-family: "Raleway", sans-serif;
-      font-weight: 700;
-      font-size: clamp(42px, 5.2vw, 76px);
-      line-height: 1.05;
-      margin: 0 0 14px;
-    }
-    .hero-role {
-      font-family: "Raleway", sans-serif;
-      font-weight: 800;
-      font-size: clamp(16px, 1.6vw, 24px);
-      color: var(--muted);
-      margin: 0 0 42px;
-    }
-    .social-row { display: flex; gap: 22px; }
-    .social-tile {
-      width: 58px; height: 54px;
-      background: var(--tile-bg);
-      box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-    .social-tile:hover { transform: translateY(-3px); background: #b3b3b3; }
-    .social-tile img { width: 26px; height: 26px; display: block; }
-
-    .hero-right {
-      color: var(--white);
-      padding-left: 40px;
-    }
-    .hero-badge {
-      display: inline-block;
-      font-family: "Montserrat", sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      border: 2px solid rgba(255,255,255,0.45);
-      padding: 6px 14px;
-      margin-bottom: 20px;
-    }
-    .hero-stat-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-top: 22px;
-    }
-    .hero-stat {
-      border: 1px solid rgba(255,255,255,0.18);
-      padding: 16px;
-      background: rgba(255,255,255,0.03);
-    }
-    .hero-stat strong {
-      display: block;
-      font-family: "Montserrat", sans-serif;
-      font-size: 26px;
-      font-weight: 700;
-    }
-    .hero-stat span { font-size: 12px; color: #b5b5b5; }
-    @media (max-width: 960px) {
-      .hero::after { clip-path: polygon(0 62%, 100% 54%, 100% 100%, 0 100%); }
-      .hero-grid { grid-template-columns: 1fr; gap: 60px; }
-      .hero-right { padding-left: 0; padding-top: 20px; }
-    }
-
-    /* ===== Dark Band (Research Highlight — replaces IT BERRIES) ===== */
-    .dark-band {
-      background: var(--dark-band);
-      color: var(--white);
-      padding: 56px 6vw;
-      position: relative;
-      overflow: hidden;
-    }
-    .dark-band-inner { max-width: 1180px; margin: 0 auto; position: relative; z-index: 2; }
-    .dark-band h2 {
-      font-family: "Montserrat", sans-serif;
-      font-weight: 700;
-      font-size: 26px;
-      letter-spacing: 5.5px;
-      margin: 0 0 18px;
-    }
-    .dark-band p {
-      max-width: 960px;
-      font-size: 15px;
-      line-height: 1.65;
-      color: #e5e5e5;
-      margin: 0 0 26px;
-    }
-    .vbar-btn {
-      display: inline-block;
-      font-family: "Montserrat", sans-serif;
-      font-weight: 600;
-      font-size: 14px;
-      letter-spacing: 0.14em;
-      padding: 6px 26px;
-      border-left: 2px solid currentColor;
-      border-right: 2px solid currentColor;
-      cursor: pointer;
-      background: transparent;
-      color: inherit;
-      transition: opacity 0.15s ease;
-    }
-    .vbar-btn:hover { opacity: 0.72; }
-    .wm-bg {
-      position: absolute;
-      right: 4vw;
-      top: -20px;
-      font-family: "Raleway", sans-serif;
-      font-weight: 800;
-      font-size: 220px;
-      color: rgba(0, 0, 0, 0.35);
-      transform: rotate(18deg);
-      pointer-events: none;
-      user-select: none;
-    }
-
-    /* ===== Light Radial Sections (About, Skills, Contact) ===== */
-    .light-section {
-      background: radial-gradient(circle at center, rgba(255,255,255,1) 0%, rgba(235,235,235,0.65) 100%);
-      padding: 96px 6vw;
-      text-align: center;
-    }
-    .boxed-title {
-      display: inline-block;
-      font-family: "Montserrat", sans-serif;
-      font-weight: 700;
-      font-size: clamp(22px, 2.5vw, 30px);
-      letter-spacing: 9px;
-      padding: 18px 46px;
-      border: 8px solid var(--black);
-      margin: 0 0 42px;
-      text-transform: uppercase;
-    }
-    .section-copy {
-      max-width: 760px;
-      margin: 0 auto 38px;
-      font-size: 15px;
-      line-height: 1.65;
-      color: #1f1f1f;
-    }
-    .separator {
-      display: block;
-      margin: 56px auto;
-      width: 170px;
-      height: auto;
-    }
-
-    /* Services 3-col */
-    .services-grid {
-      max-width: 1060px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 44px;
-      text-align: left;
-    }
-    .service-item h3 {
-      font-family: "Montserrat", sans-serif;
-      font-weight: 700;
-      font-size: 18px;
-      letter-spacing: 3.5px;
-      margin: 0 0 12px;
-    }
-    .service-item p {
-      font-size: 14px;
-      line-height: 1.6;
-      color: #333;
-      margin: 0;
-    }
-
-    /* Skills */
-    .skills-wrap { max-width: 960px; margin: 0 auto; text-align: left; }
-    .skills-group-title {
-      font-family: "Montserrat", sans-serif;
-      font-weight: 700;
-      font-size: 22px;
-      letter-spacing: 4.5px;
-      margin: 48px 0 28px;
-    }
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 28px;
-      text-align: center;
-    }
-    .skill-card {
-      padding: 18px 12px;
-      border: 1px solid rgba(0,0,0,0.1);
-      background: rgba(255,255,255,0.7);
-    }
-    .skill-card img { height: 48px; width: 48px; margin-bottom: 10px; }
-    .skill-card span {
-      display: block;
-      font-family: "Montserrat", sans-serif;
-      font-size: 14px;
-      letter-spacing: 2.2px;
-      text-transform: uppercase;
-    }
-
-    /* ===== Portfolio Section ===== */
-    .portfolio-header {
-      background: linear-gradient(135deg, #1a1a1a 0%, #050505 100%);
-      color: var(--white);
-      padding: 84px 6vw 48px;
-      text-align: center;
-    }
-    .portfolio-header .boxed-title { border-color: var(--white); color: var(--white); margin-bottom: 32px; }
-    .filter-bar {
-      max-width: 560px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: center;
-      border-bottom: 1px solid #444;
-    }
-    .filter-btn {
-      flex: 1;
-      background: none;
-      border: none;
-      border-bottom: 2px solid transparent;
-      color: #7c7c7c;
-      font-family: "Montserrat", sans-serif;
-      font-weight: 600;
-      font-size: 13px;
-      letter-spacing: 0.14em;
-      padding: 14px 10px;
-      cursor: pointer;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-    .filter-btn.active { color: #fffbfb; border-bottom-color: var(--white); }
-
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: #0d0d0d;
-    }
-    @media (max-width: 960px) { .portfolio-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 620px) { .portfolio-grid { grid-template-columns: 1fr; } }
-
-    .project-tile {
-      position: relative;
-      min-height: 310px;
-      padding: 36px 28px;
-      border: 1px solid #222;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: var(--white);
-      background: radial-gradient(circle at top, #222 0%, #101010 100%);
-      transition: background 0.2s ease;
-    }
-    .project-tile:hover { background: radial-gradient(circle at top, #2c2c2c 0%, #141414 100%); }
-    .project-tile.hidden { display: none; }
-    .project-tag {
-      font-family: "Montserrat", sans-serif;
-      font-style: italic;
-      font-weight: 600;
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      color: #a3a3a3;
-      margin-bottom: 10px;
-    }
-    .project-title {
-      font-family: "Montserrat", sans-serif;
-      font-weight: 700;
-      font-size: 21px;
-      letter-spacing: 3px;
-      margin: 0 0 12px;
-    }
-    .project-desc {
-      font-family: "Montserrat", sans-serif;
-      font-size: 12px;
-      color: #d4d4d4;
-      max-width: 320px;
-      margin: 0 0 24px;
-      line-height: 1.55;
-    }
-    .project-actions { display: flex; gap: 14px; }
-    .project-actions .vbar-btn { font-size: 11px; padding: 6px 18px; color: #fffbfb; }
-
-    /* ===== Contact Form ===== */
-    .contact-form {
-      max-width: 600px;
-      margin: 40px auto 0;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-    .contact-input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      border-left: 5px solid var(--black);
-      border-bottom: 5px solid var(--black);
-      padding: 12px 16px;
-      font-family: "Montserrat", sans-serif;
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 0.56px;
-      color: var(--black);
-      outline: none;
-    }
-    .contact-input::placeholder { color: var(--input-muted); }
-    textarea.contact-input { min-height: 140px; resize: vertical; }
-    .submit-btn {
-      align-self: center;
-      font-family: "Montserrat", sans-serif;
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 1.6px;
-      padding: 10px 44px;
-      border: none;
-      border-left: 3px solid var(--black);
-      border-right: 3px solid var(--black);
-      background: transparent;
-      cursor: pointer;
-    }
-
-    /* ===== Footer ===== */
-    footer {
-      background: var(--footer-bg);
-      color: var(--white);
-      padding: 56px 6vw;
-      text-align: center;
-    }
-    .back-top {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      font-family: "Montserrat", sans-serif;
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 2.7px;
-      margin-bottom: 32px;
-    }
-    .back-top img { width: 16px; height: 16px; transform: rotate(-90deg); }
-    .footer-socials { display: flex; justify-content: center; gap: 28px; margin-bottom: 28px; }
-    .footer-socials img { width: 26px; height: 26px; filter: invert(1); }
-    .copyright { font-size: 15px; color: #e5e5e5; }
-  </style>
-</head>
-<body id="top">
-  <!-- Navbar -->
-  <nav class="navbar" id="navbar">
-    <a href="#top" class="nav-logo" aria-label="Home">
-      <img src="assets/logo.svg" alt="Abisheek Logo" />
-    </a>
-    <div class="nav-links">
-      <a href="#about">About me</a>
-      <a href="#skills">Skills</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#contact" class="nav-cta">CONTACT ME</a>
-    </div>
-  </nav>
-
-  <!-- Hero -->
-  <header class="hero">
-    <div class="hero-grid">
-      <div class="hero-left">
-        <p class="hero-hi">Hi, I am</p>
-        <h1 class="hero-name">K. J. Abisheek</h1>
-        <p class="hero-role">AI &amp; Data Science Engineer / Full-Stack Builder</p>
-        <div class="social-row">
-          <a class="social-tile" href="mailto:abirudhu@gmail.com" aria-label="Email">
-            <img src="assets/icon-mail.svg" alt="Email" />
-          </a>
-          <a class="social-tile" href="https://github.com/Kjabi" target="_blank" rel="noopener" aria-label="GitHub">
-            <img src="assets/icon-github.svg" alt="GitHub" />
-          </a>
-          <a class="social-tile" href="#portfolio" aria-label="Projects">
-            <img src="assets/icon-linkedin.svg" alt="Portfolio" />
-          </a>
-        </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>AI &amp; Machine Learning Developer — K. J. Abisheek | ABISHEEK®</title>
+    <meta
+      name="description"
+      content="K. J. Abisheek — AI &amp; Machine Learning Developer building intelligent applications using Artificial Intelligence, Machine Learning, Deep Learning, Computer Vision, and Generative AI."
+    />
+    <meta property="og:title" content="AI &amp; Machine Learning Developer — K. J. Abisheek | ABISHEEK®" />
+    <meta
+      property="og:description"
+      content="Building intelligent applications using AI, Machine Learning, Deep Learning, Computer Vision, and Generative AI."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/images/portrait-edited.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "K. J. Abisheek",
+        "alternateName": "ABISHEEK®",
+        "jobTitle": "AI & Machine Learning Developer",
+        "email": "mailto:abirudhu@gmail.com",
+        "sameAs": [
+          "https://github.com/Kjabi",
+          "https://www.linkedin.com/in/abisheekkj/",
+          "https://leetcode.com/u/KJ_Abisheek/"
+        ]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <!-- Preloader -->
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <span class="preloader-brand">ABISHEEK®</span>
+        <div class="preloader-bar"><span class="preloader-fill"></span></div>
       </div>
+    </div>
 
-      <div class="hero-right">
-        <span class="hero-badge">B.Tech AI &amp; DS • VCET Madurai</span>
-        <p style="font-size:15px; line-height:1.7; color:#d4d4d4; margin:0;">
-          Designing calibrated medical-imaging models, live-API RAG chatbots, and responsive
-          Flutter &amp; FastAPI software built for real-world deployment.
+    <!-- Toast Notification -->
+    <div class="toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+    <!-- Custom Floating Yellow DRAG Cursor -->
+    <div class="drag-cursor" aria-hidden="true">◂ DRAG ▸</div>
+
+    <!-- Fixed Blurred Portrait Backdrop (appears on scroll like heynesh.com) -->
+    <div class="portrait-backdrop" aria-hidden="true">
+      <img src="/images/hero-cutout.png" alt="" class="portrait-backdrop-img" />
+    </div>
+
+    <!-- Fixed Left Sidebar (appears after scrolling past Hero on desktop) -->
+    <aside class="left-sidebar" aria-label="Sidebar navigation">
+      <div class="sidebar-card sidebar-brand-card">
+        <div class="sidebar-brand-top">
+          <span class="sidebar-brand-pill">ABISHEEK®</span>
+          <div class="sidebar-socials">
+            <a href="https://github.com/Kjabi" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">GH</a>
+            <a href="https://www.linkedin.com/in/abisheekkj/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">in</a>
+          </div>
+        </div>
+        <p class="sidebar-bio">
+          Building intelligent applications with AI, Machine Learning, Computer Vision, and Generative AI.
         </p>
-        <div class="hero-stat-grid">
-          <div class="hero-stat"><strong>96.56%</strong><span>Vitiligo Test Accuracy</span></div>
-          <div class="hero-stat"><strong>0.9982</strong><span>Macro ROC-AUC</span></div>
-          <div class="hero-stat"><strong>0.0247</strong><span>Calibration ECE</span></div>
-          <div class="hero-stat"><strong>15+</strong><span>Shipped Repos &amp; Apps</span></div>
+      </div>
+
+      <div class="sidebar-card sidebar-stats-card">
+        <div class="sidebar-stat">
+          <strong>3+</strong>
+          <span>Featured Projects</span>
+        </div>
+        <div class="sidebar-stat">
+          <strong>2029</strong>
+          <span>B.Tech AI &amp; DS</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-card sidebar-nav-card" aria-label="Section navigation">
+        <a href="#hero" class="sidebar-nav-link is-active" data-section="hero">
+          <span class="nav-ico">⌂</span> HOME
+        </a>
+        <a href="#about" class="sidebar-nav-link" data-section="about">
+          <span class="nav-ico">◐</span> ABOUT ME
+        </a>
+        <a href="#work" class="sidebar-nav-link" data-section="work">
+          <span class="nav-ico">◫</span> PROJECTS
+        </a>
+        <a href="#overview" class="sidebar-nav-link" data-section="overview">
+          <span class="nav-ico">☰</span> WHAT I BUILD
+        </a>
+        <a href="#exploring" class="sidebar-nav-link" data-section="exploring">
+          <span class="nav-ico">⚡</span> EXPLORING
+        </a>
+        <a href="#highlights" class="sidebar-nav-link" data-section="highlights">
+          <span class="nav-ico">✦</span> HIGHLIGHTS
+        </a>
+        <a href="#faq" class="sidebar-nav-link" data-section="faq">
+          <span class="nav-ico">?</span> FAQ
+        </a>
+      </nav>
+
+      <div class="sidebar-card sidebar-marquee-card">
+        <div class="marquee-track">
+          <span>Python · TensorFlow · LLMs · RAG · OpenCV · Flutter · SQL ·</span>
+          <span>Python · TensorFlow · LLMs · RAG · OpenCV · Flutter · SQL ·</span>
+        </div>
+      </div>
+
+      <button type="button" class="sidebar-copy-pill" data-copy="abirudhu@gmail.com" title="Copy email address">
+        <span>abirudhu@gmail.com</span>
+        <span class="copy-ico">❐</span>
+      </button>
+
+      <a href="#footer" class="sidebar-cta-btn" data-open-connect>Book a Call</a>
+    </aside>
+
+    <!-- Mobile Header (shown on < 1024px) -->
+    <header class="mobile-header">
+      <a href="#hero" class="sidebar-brand-pill">ABISHEEK®</a>
+      <button
+        class="mobile-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-nav">
+        <a href="#hero" class="mobile-nav-link">Home</a>
+        <a href="#about" class="mobile-nav-link">About Me</a>
+        <a href="#work" class="mobile-nav-link">Projects</a>
+        <a href="#overview" class="mobile-nav-link">What I Build</a>
+        <a href="#exploring" class="mobile-nav-link">Exploring</a>
+        <a href="#faq" class="mobile-nav-link">FAQ</a>
+        <a href="#footer" class="btn-yellow mobile-cta" data-open-connect>Let’s Connect ↗</a>
+      </nav>
+    </div>
+
+    <main class="page-wrap">
+      <!-- 1. HERO SECTION (Exact heynesh.com composition) -->
+      <section id="hero" class="hero">
+        <!-- Giant Neon Yellow Wordmark -->
+        <div class="hero-wordmark" aria-hidden="true">
+          <span class="wm-char">A</span><span class="wm-char">B</span><span class="wm-char">I</span><span class="wm-char">S</span><span class="wm-char">H</span><span class="wm-char">E</span><span class="wm-char">E</span><span class="wm-char">K</span>
+        </div>
+
+        <!-- Centered Cutout Portrait -->
+        <div class="hero-portrait-stage">
+          <img
+            src="/images/hero-cutout.png"
+            alt="K. J. Abisheek"
+            class="hero-profile-img"
+            fetchpriority="high"
+          />
+        </div>
+
+        <!-- Split Top Nav Row -->
+        <nav class="hero-nav-row" aria-label="Hero navigation">
+          <div class="hero-nav-group">
+            <a href="#hero" data-roll>HOME</a>
+            <span class="nav-sep">|</span>
+            <a href="#about" data-roll>ABOUT ME</a>
+            <span class="nav-sep">|</span>
+            <a href="#work" data-roll>PROJECTS</a>
+          </div>
+          <div class="hero-nav-group">
+            <a href="#overview" data-roll>WHAT I BUILD</a>
+            <span class="nav-sep">|</span>
+            <a href="#exploring" data-roll>EXPLORING</a>
+            <span class="nav-sep">|</span>
+            <a href="#faq" data-roll>FAQ</a>
+          </div>
+        </nav>
+
+        <!-- Floating Glassmorphic Left Badges -->
+        <div class="hero-float-left">
+          <a href="#work" class="glass-badge glass-badge-wide" data-magnetic>
+            <span class="badge-icon-yellow">AI</span>
+            <div>
+              <strong>3+</strong>
+              <span>Featured Projects</span>
+            </div>
+          </a>
+          <a href="#about" class="glass-badge glass-badge-tall" data-magnetic>
+            <strong>2029</strong>
+            <span>Expected<br />Graduation</span>
+          </a>
+        </div>
+
+        <!-- Floating Glassmorphic Right Traits Card -->
+        <div class="hero-float-right">
+          <a href="#overview" class="glass-traits-card" data-magnetic>
+            <div class="trait-row"><span class="trait-dot"></span> AI &amp; ML</div>
+            <div class="trait-row"><span class="trait-dot"></span> GenAI &amp; RAG</div>
+            <div class="trait-row"><span class="trait-dot"></span> Computer Vision</div>
+            <div class="trait-row"><span class="trait-dot"></span> Agentic AI</div>
+            <div class="trait-row"><span class="trait-dot"></span> Full-Stack</div>
+          </a>
+        </div>
+
+        <!-- Center Headline & Yellow Pill CTAs -->
+        <div class="hero-center-overlay">
+          <h1 class="hero-title">
+            Intelligence<br />Into<br />Innovation.
+          </h1>
+          <div class="hero-cta-row">
+            <a href="#work" class="btn-yellow" data-roll data-magnetic>View Projects</a>
+            <a href="#about" class="btn-yellow" data-roll data-magnetic>About Me</a>
+          </div>
+        </div>
+
+        <!-- Bottom Left & Bottom Right Micro Copy -->
+        <div class="hero-bottom-bar">
+          <div class="hero-bottom-left">
+            <p>The AI &amp; ML Builder.</p>
+            <p>That’s Abisheek.</p>
+          </div>
+          <div class="hero-bottom-right">
+            <p>
+              I build intelligent applications using Artificial Intelligence, Machine Learning, and
+              Generative AI — turning complex problems into scalable software.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTENT SHELL (aligned right of fixed sidebar on desktop) -->
+      <div class="content-shell">
+        <!-- 2. ABOUT & JOURNEY SECTION -->
+        <section id="about" class="about-section">
+          <div class="section-pill">OPEN TO AI/ML INTERNSHIPS</div>
+          <h2 class="section-title" data-reveal>About Me (&amp;)<br />My Journey</h2>
+          <p class="section-lead" data-reveal>
+            I'm an Artificial Intelligence and Data Science undergraduate passionate about building
+            intelligent systems and solving real-world problems through technology. My interests
+            include Machine Learning, Deep Learning, Generative AI, Computer Vision, and Agentic AI.
+          </p>
+
+          <div class="skills-strip">
+            <span>Python</span>
+            <span>Machine Learning &amp; Deep Learning</span>
+            <span>Generative AI &amp; LLMs</span>
+            <span>RAG Systems</span>
+            <span>Computer Vision</span>
+            <span>Flutter &amp; Dart</span>
+            <span>SQL &amp; Database Management</span>
+            <span>Git &amp; GitHub</span>
+          </div>
+
+          <div class="journey-stagger">
+            <svg
+              class="journey-svg"
+              viewBox="0 0 1000 1800"
+              fill="none"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                id="journey-path"
+                d="M 740 80 C 960 220, 40 310, 240 470 C 420 610, 950 690, 740 860 C 520 1030, 40 1120, 250 1280 C 450 1430, 930 1490, 720 1630 C 560 1730, 320 1750, 250 1780"
+                stroke="#0d0d0d"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <circle class="journey-anchor" cx="740" cy="80" r="5" fill="#ffff23" stroke="#0d0d0d" stroke-width="2" />
+              <circle class="journey-anchor" cx="240" cy="470" r="5" fill="#ffff23" stroke="#0d0d0d" stroke-width="2" />
+              <circle class="journey-anchor" cx="740" cy="860" r="5" fill="#ffff23" stroke="#0d0d0d" stroke-width="2" />
+              <circle class="journey-anchor" cx="250" cy="1280" r="5" fill="#ffff23" stroke="#0d0d0d" stroke-width="2" />
+              <circle class="journey-anchor" cx="720" cy="1630" r="5" fill="#ffff23" stroke="#0d0d0d" stroke-width="2" />
+              <circle class="journey-anchor" cx="250" cy="1780" r="5" fill="#ffff23" stroke="#0d0d0d" stroke-width="2" />
+              <circle
+                class="journey-dot"
+                cx="740"
+                cy="80"
+                r="7.5"
+                fill="#ffff23"
+                stroke="#0d0d0d"
+                stroke-width="2.5"
+              />
+            </svg>
+            <article class="journey-card journey-right">
+              <div class="journey-year">’25</div>
+              <h3>Started My AI Journey</h3>
+              <p>
+                Began my B.Tech in Artificial Intelligence and Data Science, building foundations in
+                programming, mathematics, and computing.
+              </p>
+              <div class="journey-meta">
+                <img src="/images/portrait.jpg" alt="Abisheek" class="journey-avatar" />
+                <div>
+                  <strong>@abisheek</strong>
+                  <span>B.Tech AI &amp; DS</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="journey-card journey-left">
+              <div class="journey-year">’25</div>
+              <h3>Python &amp; Programming</h3>
+              <p>
+                Developed programming fundamentals and started exploring problem-solving and
+                software development.
+              </p>
+              <div class="journey-meta">
+                <span class="journey-badge">PY</span>
+                <div>
+                  <strong>Foundations</strong>
+                  <span>Algorithms &amp; Code</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="journey-card journey-right">
+              <div class="journey-year">’26</div>
+              <h3>Machine Learning &amp; Deep Learning</h3>
+              <p>
+                Started developing practical AI projects involving classification, computer vision,
+                and deep learning.
+              </p>
+              <div class="journey-meta">
+                <span class="journey-badge">DL</span>
+                <div>
+                  <strong>TensorFlow &amp; Keras</strong>
+                  <span>Vision &amp; Models</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="journey-card journey-left">
+              <div class="journey-year">’26</div>
+              <h3>Generative AI Exploration</h3>
+              <p>
+                Explored LLMs, Retrieval-Augmented Generation, prompt engineering, and AI-powered
+                application development.
+              </p>
+              <div class="journey-meta">
+                <span class="journey-badge">AI</span>
+                <div>
+                  <strong>LLMs &amp; RAG</strong>
+                  <span>Intelligent Retrieval</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="journey-card journey-right">
+              <div class="journey-year">’26</div>
+              <h3>Real-World Software Projects</h3>
+              <p>
+                Worked on practical applications involving face recognition attendance, AI-based
+                document retrieval, and business automation.
+              </p>
+              <div class="journey-meta">
+                <span class="journey-badge">SW</span>
+                <div>
+                  <strong>Applied Systems</strong>
+                  <span>OpenCV &amp; Databases</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="journey-card journey-left">
+              <div class="journey-year">’29</div>
+              <h3>The Next Chapter</h3>
+              <p>
+                Focused on advanced AI engineering, agentic systems, research, internships, and
+                building production-ready intelligent applications.
+              </p>
+              <div class="journey-meta">
+                <img src="/images/portrait.jpg" alt="Abisheek" class="journey-avatar" />
+                <div>
+                  <strong>@abisheek</strong>
+                  <span>2027–2029 Goal</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 3. SELECTED WORK SECTION (DARK THEME + HORIZONTAL SCROLL) -->
+        <section id="work" data-theme="dark" class="work-section">
+          <div class="work-top">
+            <div>
+              <div class="section-pill section-pill-dark">SELECTED WORK</div>
+              <h2 class="section-title" data-reveal>Built with AI,<br />Made to Perform</h2>
+            </div>
+            <p class="work-intro">
+              Practical projects across Deep Learning, Generative AI, Computer Vision, and full-stack
+              business software.
+            </p>
+          </div>
+
+          <div class="horizontal-wrap">
+            <div class="horizontal-track">
+              <article
+                class="work-card"
+                tabindex="0"
+                role="button"
+                data-project-title="Hypopigmented Skin Disorder Classification"
+                data-project-year="2026"
+                data-project-tags="Deep Learning · Medical AI · Computer Vision"
+                data-project-stack="Python · TensorFlow · Keras · EfficientNetB0"
+                data-project-desc="Developed a deep learning-based image classification system to identify five hypopigmented skin conditions using EfficientNetB0. Focused on model evaluation, class imbalance, and improving classification performance across underrepresented classes."
+                data-project-url="https://github.com/Kjabi"
+              >
+                <div class="work-card-head">
+                  <span class="work-num">01</span>
+                  <div class="work-pills">
+                    <span>Deep Learning</span>
+                    <span>Medical AI</span>
+                    <span>Vision</span>
+                  </div>
+                </div>
+                <div class="work-visual" style="--accent: #ffff23">
+                  <div class="work-orb orb-1"></div>
+                  <span class="work-year-tag">2026</span>
+                </div>
+                <div class="work-card-foot">
+                  <h3>Hypopigmented Skin Disorder Classification</h3>
+                  <p>
+                    Deep learning image classification system identifying five hypopigmented skin
+                    conditions using EfficientNetB0, focusing on class imbalance and evaluation.
+                  </p>
+                  <div class="work-bottom-row">
+                    <span class="work-stack">Python · TensorFlow · Keras · EfficientNetB0</span>
+                    <a
+                      href="https://github.com/Kjabi"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="work-arrow-btn"
+                      aria-label="View on GitHub"
+                      >↗</a
+                    >
+                  </div>
+                </div>
+              </article>
+
+              <article
+                class="work-card"
+                tabindex="0"
+                role="button"
+                data-project-title="Adaptive Confidence-Based RAG"
+                data-project-year="2026"
+                data-project-tags="Generative AI · RAG · Intelligent Retrieval"
+                data-project-stack="Python · LLMs · Embeddings · Vector Search · RAG"
+                data-project-desc="Developed an adaptive Retrieval-Augmented Generation system that combines document retrieval with confidence-based response handling. Designed to improve answer reliability by considering retrieved evidence before generating responses."
+                data-project-url="https://github.com/Kjabi"
+              >
+                <div class="work-card-head">
+                  <span class="work-num">02</span>
+                  <div class="work-pills">
+                    <span>Generative AI</span>
+                    <span>RAG</span>
+                    <span>Retrieval</span>
+                  </div>
+                </div>
+                <div class="work-visual" style="--accent: #6ee7b7">
+                  <div class="work-orb orb-2"></div>
+                  <span class="work-year-tag">2026</span>
+                </div>
+                <div class="work-card-foot">
+                  <h3>Adaptive Confidence-Based RAG</h3>
+                  <p>
+                    Adaptive Retrieval-Augmented Generation system combining document retrieval with
+                    confidence-based response handling to improve answer reliability.
+                  </p>
+                  <div class="work-bottom-row">
+                    <span class="work-stack">Python · LLMs · Embeddings · Vector Search</span>
+                    <a
+                      href="https://github.com/Kjabi"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="work-arrow-btn"
+                      aria-label="View on GitHub"
+                      >↗</a
+                    >
+                  </div>
+                </div>
+              </article>
+
+              <article
+                class="work-card"
+                tabindex="0"
+                role="button"
+                data-project-title="Face Recognition Attendance System"
+                data-project-year="2026"
+                data-project-tags="AI Application · Computer Vision · Automation"
+                data-project-stack="Python · OpenCV · TensorFlow · MediaPipe · MySQL"
+                data-project-desc="Developed an automated attendance management system using face recognition, student identification, and database integration. Includes attendance tracking, reporting, and notification automation."
+                data-project-url="https://github.com/Kjabi"
+              >
+                <div class="work-card-head">
+                  <span class="work-num">03</span>
+                  <div class="work-pills">
+                    <span>Computer Vision</span>
+                    <span>Automation</span>
+                  </div>
+                </div>
+                <div class="work-visual" style="--accent: #93c5fd">
+                  <div class="work-orb orb-3"></div>
+                  <span class="work-year-tag">2026</span>
+                </div>
+                <div class="work-card-foot">
+                  <h3>Face Recognition Attendance System</h3>
+                  <p>
+                    Automated attendance management using face recognition, student identification,
+                    MySQL integration, reporting, and notification automation.
+                  </p>
+                  <div class="work-bottom-row">
+                    <span class="work-stack">Python · OpenCV · TensorFlow · MediaPipe · MySQL</span>
+                    <a
+                      href="https://github.com/Kjabi"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="work-arrow-btn"
+                      aria-label="View on GitHub"
+                      >↗</a
+                    >
+                  </div>
+                </div>
+              </article>
+
+              <article
+                class="work-card"
+                tabindex="0"
+                role="button"
+                data-project-title="Stable Diffusion v1.5 (Apple Silicon MPS)"
+                data-project-year="2026"
+                data-project-tags="Generative AI · Diffusion · Local Inference"
+                data-project-stack="Python · PyTorch · Diffusers · Apple Silicon MPS"
+                data-project-desc="Built a local Stable Diffusion v1.5 text-to-image generation runner optimized for Apple Silicon MPS acceleration, enabling fast on-device diffusion inference without cloud GPUs."
+                data-project-url="https://github.com/Kjabi/model"
+              >
+                <div class="work-card-head">
+                  <span class="work-num">04</span>
+                  <div class="work-pills">
+                    <span>Generative AI</span>
+                    <span>Diffusion</span>
+                    <span>MPS</span>
+                  </div>
+                </div>
+                <div class="work-visual" style="--accent: #fda4af">
+                  <div class="work-orb orb-4"></div>
+                  <span class="work-year-tag">2026</span>
+                </div>
+                <div class="work-card-foot">
+                  <h3>Stable Diffusion v1.5 (Apple Silicon MPS)</h3>
+                  <p>
+                    Local Stable Diffusion v1.5 text-to-image runner optimized for Apple Silicon
+                    MPS acceleration and on-device inference.
+                  </p>
+                  <div class="work-bottom-row">
+                    <span class="work-stack">Python · PyTorch · Diffusers · MPS</span>
+                    <a
+                      href="https://github.com/Kjabi/model"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="work-arrow-btn"
+                      aria-label="View on GitHub"
+                      >↗</a
+                    >
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. CAPABILITIES – WHAT YOU GET -->
+        <section id="overview" class="overview-section">
+          <div class="overview-hero-title">
+            <h2 class="mega-title" data-reveal>What<br />You Get?</h2>
+            <div class="section-pill">CAPABILITIES OVERVIEW</div>
+          </div>
+
+          <!-- Scroll-Triggered Text Highlight + Inline Hover Cards -->
+          <div class="statement-copy statement-centered" aria-label="Engineering approach">
+            <span class="stmt-seg">I design and engineer</span>
+            <span class="stmt-seg">intelligent applications powered by</span>
+            <span class="inline-badge-wrap" tabindex="0">
+              <span class="inline-badge"><span class="ib-ico">AI</span> ML &amp; DL</span>
+              <span class="inline-hover-card">
+                <strong>Machine &amp; Deep Learning</strong>
+                <span>Classification, EfficientNetB0 &amp; class-imbalance tuning in TensorFlow.</span>
+              </span>
+            </span>
+            <span class="stmt-seg">and</span>
+            <span class="inline-badge-wrap" tabindex="0">
+              <span class="inline-badge"><span class="ib-ico">⚡</span> GenAI &amp; RAG</span>
+              <span class="inline-hover-card">
+                <strong>Adaptive RAG Pipelines</strong>
+                <span>Embeddings, vector search &amp; confidence-aware LLM grounding.</span>
+              </span>
+            </span>
+            <span class="stmt-seg">that turn complex data into</span>
+            <span class="inline-badge-wrap" tabindex="0">
+              <span class="inline-badge"><span class="ib-ico">◉</span> Vision</span>
+              <span class="inline-hover-card">
+                <strong>Computer Vision</strong>
+                <span>Real-time OpenCV &amp; MediaPipe recognition and medical imaging.</span>
+              </span>
+            </span>
+            <span class="stmt-seg">fast, reliable, and</span>
+            <span class="inline-badge-wrap" tabindex="0">
+              <span class="inline-badge"><span class="ib-ico">★</span> Scalable</span>
+              <span class="inline-hover-card">
+                <strong>Production Software</strong>
+                <span>Python, Flutter, SQL/PostgreSQL &amp; clean modular architecture.</span>
+              </span>
+            </span>
+            <span class="stmt-seg">software products.</span>
+          </div>
+
+          <div class="cap-grid">
+            <article class="stone-card">
+              <span class="icon-square">01</span>
+              <h3>AI &amp; Machine Learning</h3>
+              <p>
+                Building intelligent applications using machine learning, deep learning, and
+                data-driven approaches.
+              </p>
+            </article>
+            <article class="stone-card">
+              <span class="icon-square">02</span>
+              <h3>Generative AI &amp; LLM Applications</h3>
+              <p>
+                Developing LLM-powered applications, RAG pipelines, and intelligent AI assistants.
+              </p>
+            </article>
+            <article class="stone-card">
+              <span class="icon-square">03</span>
+              <h3>Computer Vision</h3>
+              <p>
+                Creating image-based recognition, classification, and visual intelligence systems.
+              </p>
+            </article>
+            <article class="stone-card">
+              <span class="icon-square">04</span>
+              <h3>AI-Powered Automation</h3>
+              <p>
+                Designing intelligent workflows that automate repetitive tasks and improve
+                decision-making.
+              </p>
+            </article>
+            <article class="stone-card stone-card-wide">
+              <span class="icon-square">05</span>
+              <h3>Software &amp; Application Development</h3>
+              <p>
+                Building practical applications with Python, Flutter, databases, and modern
+                development tools.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 5. CURRENTLY EXPLORING (3-column layout matching video's Services grid) -->
+        <section id="exploring" class="exploring-section">
+          <div class="section-pill">AREAS OF INTEREST</div>
+          <h2 class="section-title" data-reveal>Currently Exploring</h2>
+
+          <div class="three-col-grid">
+            <article class="stone-card stone-card-tint">
+              <div class="card-head-inline">
+                <span class="icon-square">⌘</span>
+                <h3>Agentic AI Systems</h3>
+              </div>
+              <p class="card-sub">
+                Autonomous multi-step workflows, tool-calling, and reliable reasoning loops.
+              </p>
+              <ul class="yellow-dot-list">
+                <li>Tool-using LLM agents &amp; structured outputs</li>
+                <li>Confidence-aware retrieval &amp; grounding</li>
+                <li>Task decomposition &amp; verification</li>
+              </ul>
+            </article>
+
+            <article class="stone-card">
+              <div class="card-head-inline">
+                <span class="icon-square">⚡</span>
+                <h3>Production RAG &amp; DL</h3>
+              </div>
+              <p class="card-sub">
+                Bridging research concepts and real-world deployment with measurable accuracy.
+              </p>
+              <ul class="yellow-dot-list">
+                <li>Hybrid vector + semantic document search</li>
+                <li>Medical imaging &amp; class-imbalance tuning</li>
+                <li>End-to-end Python &amp; SQL pipelines</li>
+              </ul>
+            </article>
+
+            <article class="stone-card">
+              <div class="card-head-inline">
+                <span class="icon-square">❖</span>
+                <h3>Applied AI Products</h3>
+              </div>
+              <p class="card-sub">
+                Packaging ML models and LLM workflows into clean, fast user-facing software.
+              </p>
+              <ul class="yellow-dot-list">
+                <li>Flutter &amp; Dart cross-platform apps</li>
+                <li>Supabase, PostgreSQL &amp; MySQL backends</li>
+                <li>Automated reporting &amp; business tools</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- 5A. EXPERIENCE CTA SECTION (from video f_11) -->
+        <section id="cta-journey" class="cta-journey-section">
+          <h2 class="cta-mega-title" data-reveal>
+            Transform Your<br />AI Experience<br />Journey
+          </h2>
+          <p class="cta-mega-sub" data-reveal>
+            Every intelligent product has room to grow. You get a clear view of what works, how to
+            ground models reliably, and how to ship software that feels faster, smarter, and
+            effortless.
+          </p>
+          <div class="cta-talk-row">
+            <img src="/images/portrait.jpg" alt="K. J. Abisheek" class="cta-mini-avatar" />
+            <div class="cta-talk-stack">
+              <span class="cta-bubble">Have something in mind?</span>
+              <button type="button" class="btn-yellow" data-open-connect data-roll data-magnetic>
+                Let’s Talk
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5B. DRAGGABLE HIGHLIGHTS CAROUSEL (with custom DRAG cursor & synced progress bar) -->
+        <section id="highlights" class="highlights-section">
+          <div class="highlights-head">
+            <div>
+              <div class="section-pill">ENGINEERING HIGHLIGHTS</div>
+              <h2 class="section-title" data-reveal>Focus &amp; Principles</h2>
+            </div>
+            <div class="swiper-progress-segs" aria-hidden="true">
+              <span class="seg is-active"></span>
+              <span class="seg"></span>
+              <span class="seg"></span>
+              <span class="seg"></span>
+            </div>
+          </div>
+
+          <div class="swiper highlights-swiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide highlight-card">
+                <span class="hc-quote">“</span>
+                <h3>Evidence-First RAG</h3>
+                <p>
+                  Evaluating retrieved context confidence before generating answers—reducing
+                  hallucinations in document-grounded AI systems.
+                </p>
+                <div class="hc-foot">
+                  <strong>Generative AI</strong>
+                  <span>Python · Embeddings · Vector Search</span>
+                </div>
+              </div>
+
+              <div class="swiper-slide highlight-card">
+                <span class="hc-quote">“</span>
+                <h3>Imbalance-Aware Vision</h3>
+                <p>
+                  Training EfficientNetB0 models with careful evaluation metrics so underrepresented
+                  medical imaging classes aren't ignored.
+                </p>
+                <div class="hc-foot">
+                  <strong>Deep Learning</strong>
+                  <span>TensorFlow · Keras · EfficientNetB0</span>
+                </div>
+              </div>
+
+              <div class="swiper-slide highlight-card">
+                <span class="hc-quote">“</span>
+                <h3>End-to-End Automation</h3>
+                <p>
+                  Connecting OpenCV and MediaPipe face recognition directly to MySQL attendance
+                  records, reports, and automated alerts.
+                </p>
+                <div class="hc-foot">
+                  <strong>Computer Vision</strong>
+                  <span>OpenCV · MediaPipe · MySQL</span>
+                </div>
+              </div>
+
+              <div class="swiper-slide highlight-card">
+                <span class="hc-quote">“</span>
+                <h3>Practical Business Tools</h3>
+                <p>
+                  Building clean billing, order tracking, and invoicing software with Flutter,
+                  Supabase, and PostgreSQL for real-world workflows.
+                </p>
+                <div class="hc-foot">
+                  <strong>Full-Stack Apps</strong>
+                  <span>Flutter · Supabase · PostgreSQL</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5C. GIANT TEXT-MASKED WORDMARK SHOWCASE -->
+        <section class="wordmark-showcase" aria-label="Brand showcase">
+          <div class="showcase-wordmark">
+            <span class="sm-char" data-char="A">A</span><span class="sm-char" data-char="B">B</span><span class="sm-char" data-char="I">I</span><span class="sm-char" data-char="S">S</span><span class="sm-char" data-char="H">H</span><span class="sm-char" data-char="E">E</span><span class="sm-char" data-char="E">E</span><span class="sm-char" data-char="K">K</span><sup class="sm-char sm-reg" data-char="®">®</sup>
+          </div>
+        </section>
+
+        <!-- 6. FAQ (2-column grid matching video) -->
+        <section id="faq" class="faq-section">
+          <div class="section-pill">FAQ</div>
+          <h2 class="section-title" data-reveal>Got any<br />questions?</h2>
+
+          <div class="faq-grid">
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span>What do you specialize in?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel">
+                <p>
+                  My primary focus is Artificial Intelligence, Machine Learning, Generative AI, and
+                  intelligent application development.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span>Are you available for internships?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel">
+                <p>
+                  Yes. I'm interested in AI/ML, Generative AI, and software engineering internship
+                  opportunities.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span>What technologies do you work with?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel">
+                <p>
+                  I primarily work with Python, TensorFlow, OpenCV, LLMs, RAG, Flutter, SQL, and
+                  modern development tools.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span>Do you work on real-world projects?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel">
+                <p>
+                  Yes. I enjoy developing practical projects that address real-world problems, from
+                  intelligent recognition systems to AI-powered applications and business
+                  automation.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item faq-item-wide">
+              <button class="faq-trigger" aria-expanded="false">
+                <span>What are your career goals?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel">
+                <p>
+                  My goal is to become an AI Engineer or Generative AI Engineer, building reliable
+                  and useful intelligent systems.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. FOOTER -->
+        <footer id="footer" class="site-footer">
+          <div class="footer-card">
+            <div class="footer-top">
+              <div>
+                <div class="section-pill">INDIA · IST (UTC+5:30)</div>
+                <h2 class="footer-title">Building intelligent solutions, one project at a time.</h2>
+                <p class="footer-credit">Designed and developed by Abisheek KJ.</p>
+              </div>
+              <div class="footer-photo-wrap">
+                <img src="/images/editorial.jpg" alt="K. J. Abisheek" class="footer-photo" loading="lazy" />
+              </div>
+            </div>
+
+            <div class="footer-links-row">
+              <a href="https://github.com/Kjabi" target="_blank" rel="noopener noreferrer" class="btn-yellow">
+                GitHub ↗
+              </a>
+              <a href="https://www.linkedin.com/in/abisheekkj/" target="_blank" rel="noopener noreferrer" class="footer-pill-link">
+                LinkedIn ↗
+              </a>
+              <a href="https://leetcode.com/u/KJ_Abisheek/" target="_blank" rel="noopener noreferrer" class="footer-pill-link">
+                LeetCode ↗
+              </a>
+              <button type="button" class="footer-pill-link" data-copy="abirudhu@gmail.com">
+                abirudhu@gmail.com ❐
+              </button>
+              <a href="mailto:abirudhu@gmail.com" class="footer-pill-link">
+                Email Direct ↗
+              </a>
+            </div>
+
+            <div class="footer-bottom">
+              <span>© 2026 Abisheek KJ. All rights reserved.</span>
+              <a href="#hero">Back to top ↑</a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <!-- Project Detail Modal -->
+    <div id="project-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-card modal-card-dark">
+        <button type="button" class="modal-close" aria-label="Close modal">✕</button>
+        <div class="modal-meta">
+          <span class="section-pill section-pill-dark" id="pm-year">2026</span>
+          <span class="modal-tags" id="pm-tags"></span>
+        </div>
+        <h3 class="modal-title" id="pm-title"></h3>
+        <p class="modal-desc" id="pm-desc"></p>
+        <div class="modal-stack" id="pm-stack"></div>
+        <div class="modal-actions">
+          <a id="pm-link" href="https://github.com/Kjabi" target="_blank" rel="noopener noreferrer" class="btn-yellow">
+            View on GitHub ↗
+          </a>
+          <span id="pm-soon" class="work-soon-tag" hidden>Repository will be linked when public</span>
         </div>
       </div>
     </div>
-  </header>
 
-  <!-- Dark Highlight Band -->
-  <section class="dark-band">
-    <div class="wm-bg">AI</div>
-    <div class="dark-band-inner">
-      <h2>VITILIGO CLINICAL AI</h2>
-      <p>
-        Calibrated EfficientNetB0 differential diagnosis system separating Vitiligo from Tinea Versicolor,
-        Pityriasis Alba, and Normal/Other skin in standard RGB photos — paired with a &tau; = 0.75 clinical
-        deferral gate, PyTorch Grad-CAM saliency, and a live MedlinePlus &amp; Wikipedia RAG chatbot powered by Groq LLM.
-      </p>
-      <a href="#portfolio" class="vbar-btn">READ MORE</a>
-    </div>
-  </section>
+    <!-- Quick Connect Modal -->
+    <div id="connect-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <button type="button" class="modal-close" aria-label="Close modal">✕</button>
+        <div class="section-pill">LET’S CONNECT · INDIA (IST)</div>
+        <h3 class="modal-title">Start a Conversation</h3>
+        <p class="modal-desc">
+          Open to AI/ML, Generative AI, and software engineering internships or project collaborations.
+        </p>
 
-  <!-- About Me -->
-  <section id="about" class="light-section">
-    <h2 class="boxed-title">ABOUT ME</h2>
-    <p class="section-copy">
-      I am an Artificial Intelligence and Data Science student at Velammal College of Engineering and Technology,
-      Madurai. My work bridges calibrated deep learning for clinical dermatology, retrieval-augmented generation (RAG)
-      assistants, automated ETL pipelines, and clean mobile/web interfaces.
-    </p>
-    <a href="#skills" class="vbar-btn" style="color:#000;">EXPLORE</a>
-    <img class="separator" src="assets/separator.png" alt="" />
+        <form id="connect-form" class="connect-form">
+          <input type="text" name="name" placeholder="Your Name" maxlength="80" autocomplete="name" required />
+          <input type="email" name="email" placeholder="Your Email" maxlength="120" autocomplete="email" required />
+          <textarea name="message" rows="3" placeholder="Tell me about the role or project..." maxlength="1000" required></textarea>
+          <button type="submit" class="btn-yellow">Send Message ↗</button>
+        </form>
 
-    <div class="services-grid">
-      <div class="service-item">
-        <h3>AI &amp; VISION</h3>
-        <p>Transfer learning (EfficientNetB0), probability calibration (ECE/Brier), Grad-CAM explainability, and OpenCV face/skin pipelines.</p>
-      </div>
-      <div class="service-item">
-        <h3>RAG &amp; AGENTS</h3>
-        <p>Retrieval-augmented chatbots grounded in live medical APIs (MedlinePlus/Wikipedia), LangChain, Ollama, and Groq LLMs.</p>
-      </div>
-      <div class="service-item">
-        <h3>APPS &amp; DATA</h3>
-        <p>FastAPI backends, Docker containers, Apache Airflow ETL DAGs, Flutter mobile apps, and MySQL/Firebase systems.</p>
-      </div>
-    </div>
-    <img class="separator" src="assets/separator.png" alt="" style="margin-bottom:0;" />
-  </section>
-
-  <!-- Skills -->
-  <section id="skills" class="light-section" style="padding-top:32px;">
-    <h2 class="boxed-title">SKILLS</h2>
-    <div class="skills-wrap">
-      <div class="skills-group-title">USING NOW:</div>
-      <div class="skills-grid">
-        <div class="skill-card"><img src="https://skillicons.dev/icons?i=py" alt="Python" /><span>Python</span></div>
-        <div class="skill-card"><img src="https://skillicons.dev/icons?i=pytorch" alt="PyTorch" /><span>PyTorch</span></div>
-        <div class="skill-card"><img src="https://skillicons.dev/icons?i=fastapi" alt="FastAPI" /><span>FastAPI</span></div>
-        <div class="skill-card"><img src="https://skillicons.dev/icons?i=opencv" alt="OpenCV" /><span>OpenCV</span></div>
-        <div class="skill-card"><img src="https://skillicons.dev/icons?i=flutter" alt="Flutter" /><span>Flutter</span></div>
-        <div class="skill-card"><img src="https://skillicons.dev/icons?i=dart" alt="Dart" /><span>Dart</span></div>
-        <div class="skill-card"><img src="https://skillicons.dev/icons?i=mysql" alt="SQL" /><span>MySQL</span></div>
-        <div class="skill-card"><img src="https://skillicons.dev/icons?i=git" alt="Git" /><span>Git</span></div>
-      </div>
-
-      <div class="skills-group-title">LEARNING &amp; SCALING:</div>
-      <div class="skills-grid">
-        <div class="skill-card"><img src="https://skillicons.dev/icons?i=docker" alt="Docker" /><span>Docker</span></div>
-        <div class="skill-card"><img src="https://skillicons.dev/icons?i=firebase" alt="Firebase" /><span>Firebase</span></div>
-        <div class="skill-card"><img src="https://skillicons.dev/icons?i=tensorflow" alt="TensorFlow" /><span>TensorFlow</span></div>
-        <div class="skill-card"><img src="https://skillicons.dev/icons?i=tailwind" alt="Tailwind" /><span>Tailwind</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Portfolio -->
-  <section id="portfolio">
-    <div class="portfolio-header">
-      <h2 class="boxed-title">PORTFOLIO</h2>
-      <div class="filter-bar">
-        <button class="filter-btn active" data-filter="all">ALL</button>
-        <button class="filter-btn" data-filter="ai">AI &amp; ML</button>
-        <button class="filter-btn" data-filter="apps">APPS &amp; DATA</button>
+        <div class="modal-links-row">
+          <a href="mailto:abirudhu@gmail.com" class="modal-chip">abirudhu@gmail.com ↗</a>
+          <a href="https://github.com/Kjabi" target="_blank" rel="noopener noreferrer" class="modal-chip">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/abisheekkj/" target="_blank" rel="noopener noreferrer" class="modal-chip">LinkedIn ↗</a>
+          <a href="https://leetcode.com/u/KJ_Abisheek/" target="_blank" rel="noopener noreferrer" class="modal-chip">LeetCode ↗</a>
+        </div>
       </div>
     </div>
 
-    <div class="portfolio-grid">
-      <article class="project-tile" data-cat="ai">
-        <span class="project-tag">pytorch, fastapi, rag, groq</span>
-        <h3 class="project-title">VITILIGO AI PORTAL</h3>
-        <p class="project-desc">4-class EfficientNetB0 screening, QA/OOD gate, Grad-CAM &amp; live MedlinePlus RAG chatbot.</p>
-        <div class="project-actions">
-          <a class="vbar-btn" href="#contact">REQUEST DEMO</a>
-        </div>
-      </article>
-
-      <article class="project-tile" data-cat="ai">
-        <span class="project-tag">python, agents, nlp</span>
-        <h3 class="project-title">HENGSENG-KRX AGENT</h3>
-        <p class="project-desc">Agentic multi-market financial sentiment analysis pipeline across Hang Seng &amp; KRX.</p>
-        <div class="project-actions">
-          <a class="vbar-btn" href="https://github.com/Kjabi/hengseng-krx-sentiment-agent" target="_blank" rel="noopener">MORE</a>
-        </div>
-      </article>
-
-      <article class="project-tile" data-cat="ai">
-        <span class="project-tag">langchain, ollama, rag</span>
-        <h3 class="project-title">LANGCHAIN + RAG</h3>
-        <p class="project-desc">Local Qwen 2.5 LLM orchestration and retrieval-augmented generation notebooks.</p>
-        <div class="project-actions">
-          <a class="vbar-btn" href="https://github.com/Kjabi/langchain" target="_blank" rel="noopener">MORE</a>
-        </div>
-      </article>
-
-      <article class="project-tile" data-cat="apps">
-        <span class="project-tag">airflow, docker, python</span>
-        <h3 class="project-title">AIRFLOW ETL</h3>
-        <p class="project-desc">Containerized Apache Airflow DAGs and automated data ingestion pipelines.</p>
-        <div class="project-actions">
-          <a class="vbar-btn" href="https://github.com/Kjabi/etl" target="_blank" rel="noopener">MORE</a>
-        </div>
-      </article>
-
-      <article class="project-tile" data-cat="ai">
-        <span class="project-tag">python, opencv, vision</span>
-        <h3 class="project-title">FACE ATTENDANCE</h3>
-        <p class="project-desc">Automated student face recognition and attendance logging system.</p>
-        <div class="project-actions">
-          <a class="vbar-btn" href="https://github.com/Kjabi/face_attendance" target="_blank" rel="noopener">MORE</a>
-        </div>
-      </article>
-
-      <article class="project-tile" data-cat="apps">
-        <span class="project-tag">flutter, dart, mobile</span>
-        <h3 class="project-title">FLUTTER SUITE</h3>
-        <p class="project-desc">SIS app, Restaurant Menu UI, Login UI, Calculator, and Tapping Game.</p>
-        <div class="project-actions">
-          <a class="vbar-btn" href="https://github.com/Kjabi/SIS" target="_blank" rel="noopener">MORE</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact" class="light-section">
-    <h2 class="boxed-title">CONTACT</h2>
-    <p class="section-copy">
-      Interested in collaborating on AI/ML, medical imaging, RAG systems, or full-stack engineering?
-      Send a message below or email <a href="mailto:abirudhu@gmail.com" style="text-decoration:underline;font-weight:700;">abirudhu@gmail.com</a>.
-    </p>
-    <img class="separator" src="assets/separator.png" alt="" style="margin:24px auto;" />
-
-    <form class="contact-form" id="contactForm">
-      <input class="contact-input" type="text" id="cname" placeholder="ENTER YOUR NAME*" required />
-      <input class="contact-input" type="email" id="cemail" placeholder="ENTER YOUR EMAIL*" required />
-      <input class="contact-input" type="tel" id="cphone" placeholder="PHONE NUMBER" />
-      <textarea class="contact-input" id="cmsg" placeholder="YOUR MESSAGE*" required></textarea>
-      <button class="submit-btn" type="submit">SUBMIT</button>
-    </form>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <a href="#top" class="back-top">
-      <img src="assets/arrow-up.svg" alt="Back to top" />
-      <span>BACK TO TOP</span>
-    </a>
-    <div class="footer-socials">
-      <a href="https://github.com/Kjabi" target="_blank" rel="noopener" aria-label="GitHub"><img src="assets/icon-github.svg" alt="GitHub" /></a>
-      <a href="mailto:abirudhu@gmail.com" aria-label="Email"><img src="assets/icon-mail.svg" alt="Email" /></a>
-      <a href="#portfolio" aria-label="Portfolio"><img src="assets/icon-linkedin.svg" alt="Portfolio" /></a>
-    </div>
-    <p class="copyright"><strong>@2026 K. J. Abisheek</strong> All Rights Reserved.</p>
-  </footer>
-
-  <script>
-    const nav = document.getElementById("navbar");
-    window.addEventListener("scroll", () => {
-      nav.classList.toggle("scrolled", window.scrollY > 40);
-    });
-
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const filter = btn.dataset.filter;
-        document.querySelectorAll(".project-tile").forEach(tile => {
-          tile.classList.toggle("hidden", filter !== "all" && tile.dataset.cat !== filter);
-        });
-      });
-    });
-
-    document.getElementById("contactForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("cname").value.trim();
-      const email = document.getElementById("cemail").value.trim();
-      const phone = document.getElementById("cphone").value.trim();
-      const msg = document.getElementById("cmsg").value.trim();
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\n${msg}`);
-      window.location.href = `mailto:abirudhu@gmail.com?subject=${subject}&body=${body}`;
-    });
-  </script>
-</body>
+    <script type="module" src="/src/js/engine.js"></script>
+  </body>
 </html>
