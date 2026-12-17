@@ -690,10 +690,10 @@ function initWordmarkMask() {
   if (!showcaseChars.length) return;
 
   const images = [
-    "/images/portrait.jpg",
-    "/images/editorial.jpg",
-    "/images/portrait-edited.jpg",
-    "/images/hero-cutout.png",
+    "./images/portrait.jpg",
+    "./images/editorial.jpg",
+    "./images/portrait-edited.jpg",
+    "./images/hero-cutout.png",
   ];
 
   const hiddenClip = "polygon(0% 0%, 0% 0%, -25% 100%, -25% 100%)";
