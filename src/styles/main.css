@@ -1276,9 +1276,7 @@ section {
 @media (max-width: 1024px) {
   .left-sidebar,
   .hero-nav-row,
-  .hero-float-left,
-  .hero-float-right,
-  .journey-svg {
+  .hero-bottom-bar {
     display: none;
   }
 
@@ -1313,16 +1311,54 @@ section {
   }
 
   .content-shell {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-left: 18px;
+    padding-right: 18px;
   }
 
   .hero {
-    padding: 76px 20px 24px;
+    padding: 72px 16px 24px;
+  }
+
+  .hero-wordmark {
+    height: 28vh;
+    font-size: clamp(2.6rem, 12.2vw, 6.5rem);
   }
 
   .hero-profile-img {
-    height: 68vh;
+    height: 66vh;
+  }
+
+  .hero-float-left {
+    left: 14px;
+    bottom: 168px;
+    transform: scale(0.76);
+    transform-origin: bottom left;
+  }
+
+  .hero-float-right {
+    right: 14px;
+    bottom: 168px;
+    transform: scale(0.76);
+    transform-origin: bottom right;
+  }
+
+  .hero-center-overlay {
+    bottom: 20px;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 8.5vw, 3rem);
+  }
+
+  .horizontal-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 12px;
+  }
+
+  .work-card {
+    scroll-snap-align: start;
   }
 
   .work-top,
@@ -1587,13 +1623,15 @@ section {
 }
 
 .inline-badge-wrap:hover .inline-badge,
-.inline-badge-wrap:focus-within .inline-badge {
+.inline-badge-wrap:focus-within .inline-badge,
+.inline-badge-wrap.is-open .inline-badge {
   background: var(--yellow);
   transform: translateY(-2px);
 }
 
 .inline-badge-wrap:hover .inline-hover-card,
-.inline-badge-wrap:focus-within .inline-hover-card {
+.inline-badge-wrap:focus-within .inline-hover-card,
+.inline-badge-wrap.is-open .inline-hover-card {
   opacity: 1;
   transform: translate(-50%, 0) scale(1);
 }
